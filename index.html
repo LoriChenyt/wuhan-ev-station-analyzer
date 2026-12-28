@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>武汉充电地图 · 充电站覆盖评估与模拟选址</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23008069' rx='9'/%3E%3Cpath fill='white' d='M19 3 6 18h8l-1 11 13-16h-9z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="MarkerCluster.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="identity"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#007e67"/><path d="M9 18a11 11 0 1 1 22 0c0 6-6 11-11 16C15 29 9 24 9 18" fill="white"/><path d="m22 8-9 12h6l-1 8 9-12h-6z" fill="#00846a"/></svg><div>武汉充电地图<small>EV STATION ANALYZER</small></div></div>
+<nav aria-label="地图功能" id="nav"></nav>
+<div class="actions"><button id="help" aria-label="数据说明" title="数据说明"><i data-i="Info"></i><span>数据说明</span></button><span class="vline"></span><button id="full" title="全屏" aria-label="全屏"><i data-i="Maximize"></i></button></div>
+</header>
+<main>
+<div id="map" aria-label="武汉充电站交互地图"></div>
+<aside id="side" aria-label="统计与筛选">
+<div class="scene">
+<svg class="drawing" viewBox="0 0 350 125" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+<defs><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient><mask id="wd"><path fill="url(#fade)" d="M30 0h320v125H30z"/></mask></defs>
+<g mask="url(#wd)"><circle fill="#ffdda0" cx="276" cy="42" r="18"/>
+<path fill="#c2eadd" d="M75 88q73-30 109-15l16-5 16 4 12-6 25 2 33-17 23 18 11-6 30-6v47H75z"/>
+<path fill="#a3dcd0" d="M123 80h32V59h6v21h10V50h8v25h5V38l9-13 3 50h3V51h10v22h4V57h9v19h20V61h9v21h36V46h10V30l2-10 3 10v45h7V54h14V44h7v25h7V52h12v48H123z"/>
+<g transform="translate(244,12)" stroke="#56ab97" stroke-width="1.3" fill="#d0efe2"><path d="M0 0v9M-14 15Q-5 15 0 6q5 9 14 9l-5 3H-9zM-8 18v8H8v-8M-17 25q9 1 17-6 8 7 17 6l-6 4h-22zM-10 29v8h20v-8M-19 36q12 1 19-6 7 7 19 6l-6 4h-26zM-11 40v8h22v-8M-21 47q12 1 21-6 9 7 21 6l-6 4h-30zM-12 51v9h24v-9M-23 58q16 1 23-5 7 6 23 5l-7 4h-32zM-15 62v9h30v-9"/><path d="M-6 62v9M6 62v9M0 62v9M-4 51v6M4 51v6M-3 40v5M3 40v5M-3 29v4M3 29v4" /></g>
+<path fill="#c1eae3" d="M60 85h300v35H60z"/><g stroke="#6db8aa" fill="none"><path d="M154 80h196m-166 3h166m-150 0v10m4-10v10m63-10v10m4-10v10m62-10v10m4-10v10M180 81l9-6 9 6 9-6 9 6 9-6 9 6 9-6 9 6 9-6 9 6 9-6 9 6 9-6 9 6 9-6 9 6 9-6 9 6M179 75h171"/><path stroke="white" d="M150 93h48m30-3h27m20 5h12m-52 4h33m19-9h16m-102 8h24m60 4h61M130 101h55"/></g></g>
+</svg>
+<div class="overview"><h1>站点概览</h1><button id="dataBadge"></button></div>
+<div id="stats"></div></div>
+<div class="body">
+<div id="analysis" aria-live="polite"></div>
+<div id="browse">
+<label class="search"><i data-i="Search"></i><input id="search" placeholder="搜索站点、地址或品牌" autocomplete="off" aria-label="搜索站点、地址或品牌"><button id="clearSearch" aria-label="清空搜索" hidden><i data-i="X"></i></button></label>
+<div class="sectionHead"><h2 id="listTitle">品牌分布</h2><button id="reset">重置筛选</button></div>
+<div id="brands" tabindex="0" aria-label="品牌或站点列表"></div>
+<div id="hint"></div>
+</div>
+</div>
+<button id="fold" title="收起面板" aria-label="收起面板"><i data-i="ChevronLeft"></i></button>
+</aside>
+<div id="topRight">
+<button class="float" id="district"><i data-i="Layers"></i>行政区界<span></span></button>
+</div>
+<div id="mapTools" class="float"><button title="回到初始视野" aria-label="回到初始视野" id="home"><i data-i="LocateFixed"></i></button><button title="放大" aria-label="放大" id="zoomIn"><i data-i="Plus"></i></button><button title="缩小" aria-label="缩小" id="zoomOut"><i data-i="Minus"></i></button></div>
+<div class="float" id="legend"></div>
+<div id="source"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · DataV</div>
+</main>
+<dialog id="about"><button class="close" aria-label="关闭"><i data-i="X"></i></button>
+<h2>数据与分析说明</h2>
+<p id="origin"></p>
+<h3>如何读图</h3><p>点击数字展开聚合站点，点击单站查看详情。品牌可多选，筛选只改变站点图层。热力、生活圈、盲区与模拟选址均基于全部站点。</p>
+<h3>2 公里服务半径</h3><p>生活圈使用球面直线距离，不代表行驶时间。服务盲区以江岸、江汉、硚口、汉阳、武昌、青山、洪山七区为范围，区内站点缓冲区合并后裁剪至区界，含水域。模拟选址将全部候选点缓冲区合并，再扣除全市现有覆盖，不裁剪至七区。</p>
+<h3>地图来源</h3><p>道路与水系来自 OpenStreetMap（ODbL）及 OpenFreeMap / OpenMapTiles，行政区界来自阿里云 DataV。底图经简化，仅用于项目展示，不用于导航或实际建设决策。</p>
+<div id="loadTools"><button id="load">载入本地站点 JSON</button><button id="restore" hidden>恢复演示</button></div><input type="file" id="inputFile" accept=".json" hidden><small id="fileMsg">支持原项目 BD-09 坐标的数据格式。文件只在当前页面处理。</small>
+</dialog>
+<script src="leaflet.js"></script><script src="leaflet.markercluster.js"></script><script src="leaflet-heat.js"></script><script src="turf.min.js"></script>
+<script src="fflate.js"></script><script src="icons.js"></script><script src="districts.js"></script><script src="city-0.js"></script><script src="city-1.js"></script><script src="city-2.js"></script><script src="logos.js"></script><script src="examples.js"></script>
+<script src="map.js"></script><script src="app.js"></script>
+</body></html>
