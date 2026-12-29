@@ -1,3 +1,4 @@
+/* Wuhan map renderer · OpenStreetMap contributors (ODbL), via OpenFreeMap / OpenMapTiles. See THIRD_PARTY_NOTICES.txt. */
 // Wuhan base map. Unpack the local OpenStreetMap geometry in GCJ-02.
 // City paths store an initial offset from 114°E / 30°N, then 1e-5 degree deltas.
 const raw=JSON.parse(fflate.strFromU8(fflate.gunzipSync(Uint8Array.from(atob(cityData),v=>v.charCodeAt(0)))));

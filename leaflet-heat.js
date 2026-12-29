@@ -1,3 +1,4 @@
+/* Leaflet.heat 0.2.0 · License and attribution: THIRD_PARTY_NOTICES.txt */
 /*
  (c) 2014, Vladimir Agafonkin
  simpleheat, a tiny JavaScript library for drawing heatmaps with Canvas

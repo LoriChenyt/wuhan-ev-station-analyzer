@@ -4,7 +4,7 @@ Map data © OpenStreetMap contributors, available under ODbL 1.0.
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
 Vector tiles by OpenFreeMap (https://openfreemap.org/), OpenMapTiles (https://openmaptiles.org/), CC BY 4.0 where applicable (https://creativecommons.org/licenses/by/4.0/).
-The adapted street, water, land and label database and the synthetic road-based point dataset are distributed here under ODbL 1.0. Geometry is simplified, transformed and encoded in this project. See map.js for decoding.
+The adapted street, water, land and label database and the synthetic road-based point dataset are distributed here under ODbL 1.0. Geometry is simplified, transformed and encoded in this project. See map.js for decoding. The three city-*.js fragments form one map dataset. The site screenshots preview.jpg and heatmap.jpg show this same map with simulated stations.
 Wuhan district boundaries: Aliyun DataV, https://geo.datav.aliyun.com/areas_v3/bound/420100_full.json
 Brand names and logos belong to their respective owners. Their use for identification does not imply affiliation, endorsement or an actual station at any demo location.
 

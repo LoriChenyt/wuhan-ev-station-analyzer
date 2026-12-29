@@ -1,3 +1,4 @@
+/* 站点、筛选与 2 km 空间分析。默认数据来自 examples.js，本地导入的记录只保存在当前页面内存中。 */
 'use strict';
 const $=id=>document.getElementById(id);
 const ico=name=>'<svg aria-hidden="true" class="ic" viewBox="0 0 24 24">'+ICONS[name]+'</svg>';
